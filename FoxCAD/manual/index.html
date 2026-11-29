@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoxCAD — Manual &amp; support</title>
+<meta name="description" content="How to use FoxCAD: sketching, extruding, revolving, rounding, threads, measuring, exporting for 3D printing, the Assistant, and support.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css?v=1">
+<script src="../assets/site.js?v=1"></script>
+</head>
+<body>
+<span hidden data-title-en="FoxCAD — Manual & support" data-title-fr="FoxCAD — Manuel et assistance"></span>
+
+<header class="topbar"><div class="inner">
+  <a class="brand" href="../"><img src="../assets/img/icon.png" alt="">FoxCAD</a>
+  <nav class="nav">
+    <a class="hide-small" href="#faq">FAQ</a>
+    <a href="#" data-contact><span lang="en">Contact support</span><span lang="fr">Contacter l'assistance</span></a>
+    <span class="lang-switch" role="group" aria-label="Language / Langue">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+    </span>
+  </nav>
+</div></header>
+
+<div class="manual">
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#start"><span lang="en">Getting started</span><span lang="fr">Premiers pas</span></a></li>
+    <li><a href="#view"><span lang="en">Moving the view</span><span lang="fr">Bouger la vue</span></a></li>
+    <li><a href="#sketch"><span lang="en">Sketching</span><span lang="fr">Esquisser</span></a></li>
+    <li><a href="#sizes"><span lang="en">Exact sizes &amp; the number pad</span><span lang="fr">Cotes exactes et pavé numérique</span></a></li>
+    <li><a href="#extrude"><span lang="en">Extrude</span><span lang="fr">Extruder</span></a></li>
+    <li><a href="#revolve"><span lang="en">Revolve</span><span lang="fr">Révolution</span></a></li>
+    <li><a href="#faces"><span lang="en">Faces: push and pull</span><span lang="fr">Faces : pousser, tirer</span></a></li>
+    <li><a href="#transform"><span lang="en">Move, rotate, scale, mirror, twist</span><span lang="fr">Déplacer, pivoter, échelle, symétrie, torsion</span></a></li>
+    <li><a href="#combine"><span lang="en">Combine and split</span><span lang="fr">Assembler et découper</span></a></li>
+    <li><a href="#round"><span lang="en">Rounding edges</span><span lang="fr">Arrondir les arêtes</span></a></li>
+    <li><a href="#thread"><span lang="en">Threads</span><span lang="fr">Filetages</span></a></li>
+    <li><a href="#placement"><span lang="en">Placing from edges</span><span lang="fr">Placer depuis les arêtes</span></a></li>
+    <li><a href="#measure"><span lang="en">Measuring</span><span lang="fr">Mesurer</span></a></li>
+    <li><a href="#image"><span lang="en">Tracing a photo</span><span lang="fr">Décalquer une photo</span></a></li>
+    <li><a href="#import"><span lang="en">Importing</span><span lang="fr">Importer</span></a></li>
+    <li><a href="#export"><span lang="en">Exporting &amp; printing</span><span lang="fr">Exporter et imprimer</span></a></li>
+    <li><a href="#history"><span lang="en">History, undo, scene list</span><span lang="fr">Historique, annuler, scène</span></a></li>
+    <li><a href="#assistant"><span lang="en">The Assistant</span><span lang="fr">L'Assistant</span></a></li>
+    <li><a href="#settings"><span lang="en">Settings &amp; languages</span><span lang="fr">Réglages et langues</span></a></li>
+    <li><a href="#mac"><span lang="en">On the Mac</span><span lang="fr">Sur Mac</span></a></li>
+  </ol>
+  <ol class="extra">
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#support"><span lang="en">Contact support</span><span lang="fr">Contacter l'assistance</span></a></li>
+  </ol>
+</nav>
+
+<article>
+<header style="padding-bottom:8px">
+  <h1><span lang="en">FoxCAD manual</span><span lang="fr">Manuel de FoxCAD</span></h1>
+  <p class="lead" lang="en">FoxCAD is made for Apple Pencil: the Pencil draws and picks, your fingers move the view. Follow the hint at the top of the screen and you rarely need this page. When you do, every section has a short clip of the real app (English interface). Circles show where the Pencil (small) or a finger (large) touches.</p>
+  <p class="lead" lang="fr">FoxCAD est pensé pour l'Apple Pencil : le Pencil dessine et désigne, vos doigts bougent la vue. Suivez l'indication en haut de l'écran et vous aurez rarement besoin de cette page. Sinon, chaque section a un court extrait de l'app (interface en anglais). Les cercles montrent où touche le Pencil (petit) ou un doigt (grand).</p>
+  <div class="tip" lang="en"><strong>Words used here.</strong> A <em>bar</em> is the small floating panel an operation opens, with a number box, ✕ to cancel and ✓ to apply. <strong>…</strong> (More) on the toolbar holds Extrude, Combine, Mirror, Twist, Thread, Split, Export and Settings.</div>
+  <div class="tip" lang="fr"><strong>Vocabulaire.</strong> Une <em>barre</em> est le petit panneau flottant qu'ouvre une opération, avec une case de valeur, ✕ pour annuler et ✓ pour appliquer. <strong>…</strong> (Plus) dans la barre d'outils regroupe Extruder, Combiner, Symétrie, Torsion, Filetage, Couper, Exporter et Réglages.</div>
+</header>
+
+<!-- 1 -->
+<section id="start">
+  <h2><span class="n">1</span><span lang="en">Getting started</span><span lang="fr">Premiers pas</span></h2>
+  <div lang="en">
+    <p class="intro">FoxCAD opens on your shelf of projects. Each project is one 3D scene with its full undo history, saved automatically on your device.</p>
+    <h3>The screen at a glance</h3>
+    <ul>
+      <li><strong>Left:</strong> the toolbar — Sketch, Import, Assistant, Move, Rotate, Scale, … (More), and Delete.</li>
+      <li><strong>Top:</strong> the Projects button with the project's name, and the hint telling you what to do next.</li>
+      <li><strong>Top right:</strong> the view cube, then the Scene and History buttons.</li>
+      <li><strong>Bottom left:</strong> Measure and Values, above Undo and Redo.</li>
+    </ul>
+    <h3>Projects</h3>
+    <ol>
+      <li>On the shelf, tap <strong>＋ New</strong>. A new project, “Untitled 1”, opens.</li>
+      <li>Tap its name in the top bar to rename it.</li>
+      <li>Tap <strong>Projects</strong> to save and go back to the shelf. Tap a card to open it again.</li>
+      <li>Long-press a card for <strong>Rename</strong>, <strong>Duplicate</strong>, <strong>Duplicate without history</strong> or <strong>Delete</strong>.</li>
+    </ol>
+    <div class="tip"><strong>Free version.</strong> Everything but export, and one saved model; delete it to start another. Export, or a second model, opens <em>Unlock FoxCAD</em>: one purchase unlocks both on iPad and Mac. Models you already have are never locked.</div>
+  </div>
+  <div lang="fr">
+    <p class="intro">FoxCAD s'ouvre sur l'étagère de vos projets. Chaque projet est une scène 3D avec tout son historique, enregistrée automatiquement sur votre appareil.</p>
+    <h3>L'écran en un coup d'œil</h3>
+    <ul>
+      <li><strong>À gauche :</strong> la barre d'outils — Esquisse, Importer, Assistant, Déplacer, Pivoter, Échelle, … (Plus) et Supprimer.</li>
+      <li><strong>En haut :</strong> le bouton Projets avec le nom du projet, et l'indication de ce qu'il faut faire ensuite.</li>
+      <li><strong>En haut à droite :</strong> le cube de vue, puis les boutons Scène et Historique.</li>
+      <li><strong>En bas à gauche :</strong> Mesurer et Valeurs, au-dessus d'Annuler et Rétablir.</li>
+    </ul>
+    <h3>Projets</h3>
+    <ol>
+      <li>Sur l'étagère, touchez <strong>＋ Nouveau</strong>. Un nouveau projet, « Sans titre 1 », s'ouvre.</li>
+      <li>Touchez son nom dans la barre du haut pour le renommer.</li>
+      <li>Touchez <strong>Projets</strong> pour enregistrer et revenir à l'étagère. Touchez une carte pour le rouvrir.</li>
+      <li>Appuyez longuement sur une carte pour <strong>Renommer</strong>, <strong>Dupliquer</strong>, <strong>Dupliquer sans l'historique</strong> ou <strong>Supprimer</strong>.</li>
+    </ol>
+    <div class="tip"><strong>Version gratuite.</strong> Tout sauf l'export, et un modèle enregistré ; supprimez-le pour en commencer un autre. Exporter, ou un deuxième modèle, ouvre <em>Débloquer FoxCAD</em> : un seul achat débloque les deux, sur iPad et Mac. Les modèles que vous avez déjà ne sont jamais bloqués.</div>
+  </div>
+  <figure class="clip"><img src="stills/shelf.jpg" alt="The shelf of projects" loading="lazy"></figure>
+</section>
+
+<!-- 2 -->
+<section id="view">
+  <h2><span class="n">2</span><span lang="en">Moving the view</span><span lang="fr">Bouger la vue</span></h2>
+  <p class="intro" lang="en">Your fingers move the view; the Pencil draws. You can rest your palm while drawing.</p>
+  <p class="intro" lang="fr">Vos doigts bougent la vue ; le Pencil dessine. Vous pouvez poser la paume en dessinant.</p>
+  <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/view.jpg" src="clips/view.mp4"></video></figure>
+  <table lang="en">
+    <tr><th>Gesture</th><th>What it does</th></tr>
+    <tr><td>One-finger drag</td><td>Orbit around the model (right over the top and underneath too)</td></tr>
+    <tr><td>Two-finger drag</td><td>Pan</td></tr>
+    <tr><td>Pinch</td><td>Zoom</td></tr>
+    <tr><td>Two-finger double tap</td><td>Back to the home view</td></tr>
+    <tr><td>Tap the view cube</td><td>Look from that side (faces, edges and corners: 26 directions). A face also sets the plane of your next sketch.</td></tr>
+  </table>
+  <table lang="fr">
+    <tr><th>Geste</th><th>Effet</th></tr>
+    <tr><td>Glisser un doigt</td><td>Tourner autour du modèle (y compris par-dessus et par-dessous)</td></tr>
+    <tr><td>Glisser deux doigts</td><td>Déplacer la vue</td></tr>
+    <tr><td>Pincer</td><td>Zoomer</td></tr>
+    <tr><td>Toucher deux fois avec deux doigts</td><td>Revenir à la vue d'origine</td></tr>
+    <tr><td>Toucher le cube de vue</td><td>Regarder depuis ce côté (faces, arêtes et coins : 26 directions). Une face choisit aussi le plan de la prochaine esquisse.</td></tr>
+  </table>
+  <div class="tip" lang="en"><strong>Tip.</strong> Finger taps are ignored while the Pencil touches the screen and for half a second after, so your palm never selects anything.</div>
+  <div class="tip" lang="fr"><strong>Astuce.</strong> Les touchers du doigt sont ignorés tant que le Pencil touche l'écran et une demi-seconde après : votre paume ne sélectionne jamais rien.</div>
+</section>
+
+<!-- 3 -->
+<section id="sketch">
+  <h2><span class="n">3</span><span lang="en">Sketching</span><span lang="fr">Esquisser</span></h2>
+  <p class="intro" lang="en">Sketches are flat drawings. Every closed shape becomes a <em>region</em> you can extrude or revolve into a solid.</p>
+  <p class="intro" lang="fr">Les esquisses sont des dessins à plat. Toute forme fermée devient une <em>région</em> que l'on peut extruder ou faire tourner en volume.</p>
+  <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/sketch.jpg" src="clips/sketch.mp4"></video></figure>
+  <div lang="en">
+    <ol>
+      <li>With nothing selected, tap <strong>Sketch</strong>. You draw on the ground (Top). To draw on another side, tap that face of the view cube first; to draw on a part, tap one of its flat faces first.</li>
+      <li>Pick a tool: <strong>Line</strong>, <strong>Rectangle</strong>, <strong>Circle</strong>, <strong>Ellipse</strong> or <strong>Curve</strong>.</li>
+      <li>Draw with the Pencil, then tap <strong>✓ Done</strong>.</li>
+    </ol>
+    <ul>
+      <li><strong>Line</strong> — drag for one line, or tap point after point; tap the first point to close.</li>
+      <li><strong>Rectangle</strong> — drag from corner to corner. <strong>Circle</strong> — drag from the centre out. <strong>Ellipse</strong> — drag from the centre to a corner.</li>
+      <li><strong>Curve</strong> — tap to add smooth points, drag while placing one to pull its handles; tap the first point to close. Later, tap the curve to drag its points and handles; double tap a point for a sharp corner.</li>
+    </ul>
+    <div class="tip"><strong>Snapping.</strong> Points snap to existing ends, corners and centres, otherwise to the grid. A shape inside another becomes a hole; crossing shapes split each other. Orange dots mark the ends of a shape that <em>almost</em> closes.</div>
+  </div>
+  <div lang="fr">
+    <ol>
+      <li>Sans rien de sélectionné, touchez <strong>Esquisse</strong>. Vous dessinez au sol (Dessus). Pour un autre côté, touchez d'abord cette face du cube de vue ; pour dessiner sur une pièce, touchez d'abord une de ses faces planes.</li>
+      <li>Choisissez un outil : <strong>Ligne</strong>, <strong>Rectangle</strong>, <strong>Cercle</strong>, <strong>Ellipse</strong> ou <strong>Courbe</strong>.</li>
+      <li>Dessinez au Pencil, puis touchez <strong>✓ OK</strong>.</li>
+    </ol>
+    <ul>
+      <li><strong>Ligne</strong> — glissez pour un segment, ou touchez point après point ; touchez le premier point pour fermer.</li>
+      <li><strong>Rectangle</strong> — glissez d'un coin à l'autre. <strong>Cercle</strong> — glissez du centre vers l'extérieur. <strong>Ellipse</strong> — glissez du centre vers un coin.</li>
+      <li><strong>Courbe</strong> — touchez pour ajouter des points lisses, glissez en posant un point pour tirer ses poignées ; touchez le premier point pour fermer. Ensuite, touchez la courbe pour déplacer points et poignées ; touchez deux fois un point pour un angle vif.</li>
+    </ul>
+    <div class="tip"><strong>Accrochage.</strong> Les points s'accrochent aux extrémités, coins et centres existants, sinon à la grille. Une forme dans une autre devient un trou ; des formes qui se croisent se découpent. Des points orange signalent les extrémités d'une forme <em>presque</em> fermée.</div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="sizes">
+  <h2><span class="n">4</span><span lang="en">Exact sizes &amp; the number pad</span><span lang="fr">Cotes exactes et pavé numérique</span></h2>
+  <p class="intro" lang="en">Draw roughly, then type the exact size. Every number box accepts a calculation.</p>
+  <p class="intro" lang="fr">Dessinez à main levée, puis saisissez la cote exacte. Chaque case de valeur accepte un calcul.</p>
+  <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/dimensions.jpg" src="clips/dimensions.mp4"></video></figure>
+  <div lang="en">
+    <ol>
+      <li>Right after drawing a line, rectangle or circle, its size panel shows (L, W and H, R). Later, tap any sketch edge to get it back.</li>
+      <li>Tap a number box: the FoxCAD number pad opens beside it.</li>
+      <li>Type a value or a calculation — <kbd>120 ÷ 3</kbd> shows “= 40 mm” — and tap ✓.</li>
+    </ol>
+    <div class="tip"><strong>Tips.</strong> A digit replaces the value; <kbd>+</kbd> <kbd>×</kbd> <kbd>÷</kbd> continue from it (<kbd>+5</kbd> on 30 gives 35). Tapping outside applies a finished result. <kbd>⌨︎</kbd> switches to the iPad keyboard. Move, Rotate, Scale and Thread follow the pad live.</div>
+  </div>
+  <div lang="fr">
+    <ol>
+      <li>Juste après avoir tracé une ligne, un rectangle ou un cercle, son panneau de cotes s'affiche (L, l et H, R). Plus tard, touchez une arête de l'esquisse pour le retrouver.</li>
+      <li>Touchez une case : le pavé numérique de FoxCAD s'ouvre à côté.</li>
+      <li>Saisissez une valeur ou un calcul — <kbd>120 ÷ 3</kbd> affiche « = 40 mm » — et touchez ✓.</li>
+    </ol>
+    <div class="tip"><strong>Astuces.</strong> Un chiffre remplace la valeur ; <kbd>+</kbd> <kbd>×</kbd> <kbd>÷</kbd> la prolongent (<kbd>+5</kbd> sur 30 donne 35). Toucher à côté applique un résultat complet. <kbd>⌨︎</kbd> passe au clavier de l'iPad. Déplacer, Pivoter, Échelle et Filetage suivent le pavé en direct.</div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="extrude">
+  <h2><span class="n">5</span><span lang="en">Extrude</span><span lang="fr">Extruder</span></h2>
+  <p class="intro" lang="en">Extrude pulls a flat region, or a flat face of a part, straight out into a solid — or pushes it in to cut.</p>
+  <p class="intro" lang="fr">L'extrusion tire une région plane, ou une face plane d'une pièce, en volume — ou l'enfonce pour creuser.</p>
+  <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/extrude.jpg" src="clips/extrude.mp4"></video></figure>
+  <div lang="en">
+    <ol>
+      <li>Tap inside a region. Hint: “Tap Extrude or drag the arrow · tap an edge to revolve”.</li>
+      <li>Drag the orange arrow, or open <strong>… ▸ Extrude</strong> and type a distance.</li>
+      <li>Tap ✓.</li>
+    </ol>
+    <p>On a part, a positive distance adds material (blue preview) and a negative one carves into it (red preview) — that's how you make pockets and holes.</p>
+    <h3>Airfoil</h3>
+    <p>For propeller blades and wings: in the Extrude bar pick <strong>Airfoil</strong> instead of <strong>Flat</strong>, set the thickness in % of the width, and check the orange arrow points at the leading edge (<em>Swap the front and back edges</em> flips it).</p>
+  </div>
+  <div lang="fr">
+    <ol>
+      <li>Touchez l'intérieur d'une région. Indication : « Touchez Extruder ou faites glisser la flèche · touchez une arête pour une révolution ».</li>
+      <li>Faites glisser la flèche orange, ou ouvrez <strong>… ▸ Extruder</strong> et saisissez une distance.</li>
+      <li>Touchez ✓.</li>
+    </ol>
+    <p>Sur une pièce, une distance positive ajoute de la matière (aperçu bleu) et une négative la creuse (aperçu rouge) : c'est ainsi qu'on fait poches et trous.</p>
+    <h3>Profil d'aile</h3>
+    <p>Pour pales d'hélice et ailes : dans la barre d'extrusion, choisissez <strong>Profil d'aile</strong> au lieu de <strong>Plat</strong>, réglez l'épaisseur en % de la largeur, et vérifiez que la flèche orange désigne le bord d'attaque (<em>Inverser les bords avant et arrière</em> la retourne).</p>
+  </div>
+  <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/airfoil.jpg" src="clips/airfoil.mp4"></video></figure>
+</section>
+
+<!-- 6 -->
+<section id="revolve">
+  <h2><span class="n">6</span><span lang="en">Revolve</span><span lang="fr">Révolution</span></h2>
+  <p class="intro" lang="en">Revolve spins a flat shape around a straight edge: vases, knobs, wheels, rings.</p>
+  <p class="intro" lang="fr">La révolution fait tourner une forme plane autour d'une arête droite : vases, boutons, roues, anneaux.</p>
+  <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/revolve.jpg" src="clips/revolve.mp4"></video></figure>
+  <div lang="en">
+    <ol>
+      <li>Sketch half the profile with a straight line where the axis goes (FRONT on the view cube first, to draw upright).</li>
+      <li>Leave the sketch and tap the region.</li>
+      <li>Tap the straight edge to turn around: a dashed axis and a curved arrow appear.</li>
+      <li>Drag the curved arrow (15° steps) or type an angle, up to 360°. Tap ✓.</li>
+    </ol>
+    <div class="tip"><strong>Good to know.</strong> There is no Revolve button: tapping an edge of the selected region <em>is</em> the command. The axis can't cross the shape. On a part, a positive angle adds and a negative one carves (a groove).</div>
+  </div>
+  <div lang="fr">
+    <ol>
+      <li>Esquissez la moitié du profil avec une ligne droite à l'emplacement de l'axe (touchez d'abord Avant sur le cube pour dessiner debout).</li>
+      <li>Quittez l'esquisse et touchez la région.</li>
+      <li>Touchez l'arête droite autour de laquelle tourner : un axe en pointillés et une flèche courbe apparaissent.</li>
+      <li>Faites glisser la flèche courbe (pas de 15°) ou saisissez un angle, jusqu'à 360°. Touchez ✓.</li>
+    </ol>
+    <div class="tip"><strong>Bon à savoir.</strong> Il n'y a pas de bouton Révolution : toucher une arête de la région sélectionnée <em>est</em> la commande. L'axe ne peut pas traverser la forme. Sur une pièce, un angle positif ajoute et un négatif creuse (une gorge).</div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="faces">
+  <h2><span class="n">7</span><span lang="en">Faces: push and pull</span><span lang="fr">Faces : pousser, tirer</span></h2>
+  <p class="intro" lang="en">Every part remembers its faces. Tap one (it turns orange) to pull it out, push it in, sketch on it, or round its rim.</p>
+  <p class="intro" lang="fr">Chaque pièce connaît ses faces. Touchez-en une (elle devient orange) pour la tirer, l'enfoncer, dessiner dessus ou arrondir son contour.</p>
+  <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/pushpull.jpg" src="clips/pushpull.mp4"></video></figure>
+  <div lang="en"><ol>
+    <li>Tap a flat face of a part.</li>
+    <li>Drag its arrow out to add material, or in to cut it back. Tap ✓.</li>
+    <li>Or tap <strong>Sketch</strong> to draw on it, then extrude the new shape into or out of the part.</li>
+  </ol>
+  <div class="tip"><strong>Curved faces</strong> (a cylinder's wall) can't be extruded, but Sketch draws on their tangent plane.</div></div>
+  <div lang="fr"><ol>
+    <li>Touchez une face plane d'une pièce.</li>
+    <li>Faites glisser sa flèche vers l'extérieur pour ajouter de la matière, ou vers l'intérieur pour raccourcir. Touchez ✓.</li>
+    <li>Ou touchez <strong>Esquisse</strong> pour dessiner dessus, puis extrudez la nouvelle forme dans la pièce ou hors d'elle.</li>
+  </ol>
+  <div class="tip"><strong>Les faces courbes</strong> (la paroi d'un cylindre) ne s'extrudent pas, mais Esquisse dessine sur leur plan tangent.</div></div>
+</section>
+
+<!-- 8 -->
+<section id="transform">
+  <h2><span class="n">8</span><span lang="en">Move, rotate, scale, mirror, twist</span><span lang="fr">Déplacer, pivoter, échelle, symétrie, torsion</span></h2>
+  <div lang="en">
+    <p class="intro">Double tap a part to select it whole; tap other parts to add them to the selection.</p>
+    <ul>
+      <li><strong>Move</strong> — drag a red, green or blue arrow, or a square between two arrows, or type X, Y, Z. <strong>Copy</strong> keeps the original.</li>
+      <li><strong>Rotate</strong> — drag a ring (15° steps) or type angles. <strong>Around a point</strong> turns copies round a pivot you tap (a hub's centre): set the axis, angle and count — count 3 makes three, 120° apart.</li>
+      <li><strong>Scale</strong> — type a %; tap the lock to scale each axis separately. Parts stay on the plate.</li>
+      <li><strong>… ▸ Mirror</strong> — tap a flat face to mirror across; turn on <strong>Join</strong> to merge the copy.</li>
+      <li><strong>… ▸ Twist</strong> — set the start and end angles; <em>Where the twist happens</em> bunches it toward one end.</li>
+    </ul>
+  </div>
+  <div lang="fr">
+    <p class="intro">Touchez deux fois une pièce pour la sélectionner entière ; touchez d'autres pièces pour les ajouter.</p>
+    <ul>
+      <li><strong>Déplacer</strong> — faites glisser une flèche rouge, verte ou bleue, ou un carré entre deux flèches, ou saisissez X, Y, Z. <strong>Copie</strong> garde l'original.</li>
+      <li><strong>Pivoter</strong> — faites glisser un anneau (pas de 15°) ou saisissez les angles. <strong>Autour d'un point</strong> répartit des copies autour d'un pivot que vous touchez (le centre d'un moyeu) : axe, angle et nombre — 3 en fait trois, à 120°.</li>
+      <li><strong>Échelle</strong> — saisissez un % ; touchez le cadenas pour chaque axe séparément. Les pièces restent sur le plateau.</li>
+      <li><strong>… ▸ Symétrie</strong> — touchez une face plane comme miroir ; activez <strong>Unir</strong> pour fusionner la copie.</li>
+      <li><strong>… ▸ Torsion</strong> — angles de début et de fin ; <em>Où la torsion se fait</em> la resserre vers un bout.</li>
+    </ul>
+  </div>
+  <div class="clips">
+    <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/move.jpg" src="clips/move.mp4"></video><figcaption><span lang="en">Move, then Rotate</span><span lang="fr">Déplacer, puis Pivoter</span></figcaption></figure>
+    <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/aroundpoint.jpg" src="clips/aroundpoint.mp4"></video><figcaption><span lang="en">Rotate ▸ Around a point, ×3</span><span lang="fr">Pivoter ▸ Autour d'un point, ×3</span></figcaption></figure>
+    <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/scale.jpg" src="clips/scale.mp4"></video><figcaption><span lang="en">Scale to 150 %</span><span lang="fr">Échelle à 150 %</span></figcaption></figure>
+    <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/mirror.jpg" src="clips/mirror.mp4"></video><figcaption><span lang="en">Mirror, joined</span><span lang="fr">Symétrie, jointe</span></figcaption></figure>
+    <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/twist.jpg" src="clips/twist.mp4"></video><figcaption><span lang="en">Twist 90°</span><span lang="fr">Torsion de 90°</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 9 -->
+<section id="combine">
+  <h2><span class="n">9</span><span lang="en">Combine and split</span><span lang="fr">Assembler et découper</span></h2>
+  <div class="clips">
+    <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/combine.jpg" src="clips/combine.mp4"></video><figcaption><span lang="en">Combine ▸ Subtract</span><span lang="fr">Combiner ▸ Soustraire</span></figcaption></figure>
+    <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/split.jpg" src="clips/split.mp4"></video><figcaption><span lang="en">Split along a line</span><span lang="fr">Couper le long d'une ligne</span></figcaption></figure>
+  </div>
+  <div lang="en">
+    <h3>Combine</h3>
+    <ol>
+      <li>Double tap the part to keep, then tap the other part(s).</li>
+      <li><strong>… ▸ Combine</strong>, then <strong>Union</strong>, <strong>Subtract</strong> (red preview; <em>Keep tools</em> keeps the cutting parts) or <strong>Intersect</strong>. Tap ✓.</li>
+    </ol>
+    <h3>Split</h3>
+    <ol>
+      <li>Sketch a straight line where the cut should go, and leave the sketch.</li>
+      <li>Tap the line, then <strong>… ▸ Split</strong>. Every visible part the line's plane crosses is cut; the preview pulls the halves apart. Tap ✓.</li>
+    </ol>
+    <div class="tip"><strong>Tip.</strong> Hide a part in the Scene list to keep it out of a split.</div>
+  </div>
+  <div lang="fr">
+    <h3>Combiner</h3>
+    <ol>
+      <li>Touchez deux fois la pièce à garder, puis touchez la ou les autres.</li>
+      <li><strong>… ▸ Combiner</strong>, puis <strong>Union</strong>, <strong>Soustraire</strong> (aperçu rouge ; <em>Garder les outils</em> conserve les pièces qui creusent) ou <strong>Intersection</strong>. Touchez ✓.</li>
+    </ol>
+    <h3>Couper</h3>
+    <ol>
+      <li>Esquissez une ligne droite à l'endroit de la coupe, puis quittez l'esquisse.</li>
+      <li>Touchez la ligne, puis <strong>… ▸ Couper</strong>. Toutes les pièces visibles que traverse le plan de la ligne sont coupées ; l'aperçu écarte les moitiés. Touchez ✓.</li>
+    </ol>
+    <div class="tip"><strong>Astuce.</strong> Masquez une pièce dans la liste Scène pour qu'elle ne soit pas découpée.</div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="round">
+  <h2><span class="n">10</span><span lang="en">Rounding edges</span><span lang="fr">Arrondir les arêtes</span></h2>
+  <p class="intro" lang="en">Round (fillet) or cut (chamfer) straight edges, chains of edges, or a face's whole rim.</p>
+  <p class="intro" lang="fr">Arrondissez (congé) ou coupez (chanfrein) des arêtes droites, des chaînes d'arêtes, ou tout le contour d'une face.</p>
+  <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/round.jpg" src="clips/round.mp4"></video></figure>
+  <div lang="en"><ol>
+    <li>With nothing selected, tap an edge of a part. Tap more edges to add them.</li>
+    <li>Drag the orange knob up to round, down to cut — or pick <strong>Round</strong> / <strong>Cut</strong> and type a size. Tap ✓.</li>
+    <li>For a whole rim, tap a flat face: a knob appears just above its edge.</li>
+  </ol>
+  <div class="tip"><strong>Good to know.</strong> Too-large sizes are capped (“Limited to … mm”). Three rounded edges meeting at a corner get a smooth ball corner. To round, clear any selected face first: tapping an edge of a selected face revolves instead.</div></div>
+  <div lang="fr"><ol>
+    <li>Sans rien de sélectionné, touchez une arête d'une pièce. Touchez d'autres arêtes pour les ajouter.</li>
+    <li>Faites glisser le bouton orange vers le haut pour arrondir, vers le bas pour couper — ou choisissez <strong>Arrondi</strong> / <strong>Chanfrein</strong> et saisissez une taille. Touchez ✓.</li>
+    <li>Pour tout un contour, touchez une face plane : un bouton apparaît juste au-dessus de son bord.</li>
+  </ol>
+  <div class="tip"><strong>Bon à savoir.</strong> Une taille trop grande est plafonnée (« Limité à … mm »). Trois arêtes arrondies qui se rejoignent donnent un coin en boule. Pour arrondir, désélectionnez d'abord toute face : toucher l'arête d'une face sélectionnée lance une révolution.</div></div>
+</section>
+
+<!-- 11 -->
+<section id="thread">
+  <h2><span class="n">11</span><span lang="en">Threads</span><span lang="fr">Filetages</span></h2>
+  <p class="intro" lang="en">Printable bolts and tapped holes, M3 to M10 or your own sizes.</p>
+  <p class="intro" lang="fr">Vis et trous taraudés imprimables, de M3 à M10 ou à vos mesures.</p>
+  <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/thread.jpg" src="clips/thread.mp4"></video></figure>
+  <div lang="en">
+    <h3>A threaded rod</h3>
+    <ol><li>Sketch a circle and leave the sketch; tap it.</li><li><strong>… ▸ Thread</strong>: pick a size (M3–M10) or Custom, and the length. Tap ✓.</li></ol>
+    <h3>A tapped hole</h3>
+    <ol><li>Make a round hole (a circle extruded inward) and tap its wall.</li><li><strong>… ▸ Thread</strong>: “Hole ⌀5 found” — the matching size is picked. Set the depth and the clearance, tap ✓.</li></ol>
+    <div class="tip"><strong>Tip.</strong> The clearance leaves room for printed nuts to fit printed bolts.</div>
+  </div>
+  <div lang="fr">
+    <h3>Une tige filetée</h3>
+    <ol><li>Esquissez un cercle et quittez l'esquisse ; touchez-le.</li><li><strong>… ▸ Filetage</strong> : choisissez une taille (M3–M10) ou Personnalisé, et la longueur. Touchez ✓.</li></ol>
+    <h3>Un trou taraudé</h3>
+    <ol><li>Faites un trou rond (un cercle extrudé vers l'intérieur) et touchez sa paroi.</li><li><strong>… ▸ Filetage</strong> : « Trou ⌀5 trouvé » — la taille correspondante est choisie. Réglez la profondeur et le jeu, touchez ✓.</li></ol>
+    <div class="tip"><strong>Astuce.</strong> Le jeu laisse la place pour qu'un écrou imprimé aille sur une vis imprimée.</div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section id="placement">
+  <h2><span class="n">12</span><span lang="en">Placing from edges</span><span lang="fr">Placer depuis les arêtes</span></h2>
+  <div lang="en"><p class="intro">Start a shape at an exact distance from a part's edges — a hole 10 mm in from two sides, for example.</p>
+  <ol>
+    <li>While sketching on a face, tap <strong>From edge</strong> (one edge) or <strong>2 edges</strong> in the sketch toolbar.</li>
+    <li>Tap an edge and type the distance; for two edges, tap a second edge that isn't parallel and type its distance.</li>
+    <li>Orange guides appear: start your shape on one — its first point (corner, centre or start) lands exactly there.</li>
+  </ol></div>
+  <div lang="fr"><p class="intro">Commencez une forme à une distance exacte des arêtes d'une pièce — un trou à 10 mm de deux bords, par exemple.</p>
+  <ol>
+    <li>En esquissant sur une face, touchez <strong>Depuis l'arête</strong> ou <strong>2 arêtes</strong> dans la barre d'esquisse.</li>
+    <li>Touchez une arête et saisissez la distance ; pour deux arêtes, touchez une seconde arête non parallèle et sa distance.</li>
+    <li>Des repères orange apparaissent : commencez votre forme sur l'un d'eux — son premier point (coin, centre ou départ) s'y place exactement.</li>
+  </ol></div>
+</section>
+
+<!-- 13 -->
+<section id="measure">
+  <h2><span class="n">13</span><span lang="en">Measuring</span><span lang="fr">Mesurer</span></h2>
+  <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/measure.jpg" src="clips/measure.mp4"></video></figure>
+  <div lang="en"><ol>
+    <li>Tap <strong>Measure</strong> (bottom left), then two faces, edges or corners — or one edge and ✓ for its length.</li>
+    <li>The distance shows on the model, with Δx, Δy, Δz at the bottom right. Measurements are saved and follow their parts; <strong>Values</strong> shows or hides them.</li>
+    <li>To <strong>resize by measurement</strong>, tap its value and type a new one: the second part moves, or the second face of the same part is pushed or pulled.</li>
+  </ol></div>
+  <div lang="fr"><ol>
+    <li>Touchez <strong>Mesurer</strong> (en bas à gauche), puis deux faces, arêtes ou coins — ou une arête et ✓ pour sa longueur.</li>
+    <li>La distance s'affiche sur le modèle, avec Δx, Δy, Δz en bas à droite. Les mesures sont enregistrées et suivent leurs pièces ; <strong>Valeurs</strong> les affiche ou les masque.</li>
+    <li>Pour <strong>redimensionner par la mesure</strong>, touchez sa valeur et saisissez-en une autre : la seconde pièce se déplace, ou la seconde face de la même pièce est poussée ou tirée.</li>
+  </ol></div>
+</section>
+
+<!-- 14 -->
+<section id="image">
+  <h2><span class="n">14</span><span lang="en">Tracing a photo</span><span lang="fr">Décalquer une photo</span></h2>
+  <figure class="clip"><img src="stills/refimage.jpg" alt="A reference picture on the ground plane" loading="lazy"></figure>
+  <div lang="en"><ol>
+    <li>Optionally tap a flat face to put the picture on; then <strong>Import ▸ Image</strong> (or Files). It lands 100 mm wide, see-through.</li>
+    <li><strong>Calibrate</strong>: tap two points on the picture and type the real distance between them.</li>
+    <li>Set the opacity, then sketch over it. Pictures are never exported.</li>
+  </ol></div>
+  <div lang="fr"><ol>
+    <li>Touchez éventuellement une face plane pour y poser l'image ; puis <strong>Importer ▸ Image</strong> (ou Fichiers). Elle arrive à 100 mm de large, translucide.</li>
+    <li><strong>Étalonner</strong> : touchez deux points de l'image et saisissez la vraie distance entre eux.</li>
+    <li>Réglez l'opacité, puis esquissez par-dessus. Les images ne sont jamais exportées.</li>
+  </ol></div>
+</section>
+
+<!-- 15 -->
+<section id="import">
+  <h2><span class="n">15</span><span lang="en">Importing</span><span lang="fr">Importer</span></h2>
+  <div lang="en"><ol>
+    <li>Tap <strong>Import</strong>, then <strong>Files</strong> (STL, OBJ, 3MF, FoxCAD, pictures) or <strong>My projects</strong> (copy parts from another project).</li>
+    <li>A mesh lands centred on the plate, selected. If its size is wrong, pick <strong>mm / cm / m / inch</strong> in the Unit panel.</li>
+    <li>Sketch on its flat faces, extrude into it, round its edges, combine it — like any part.</li>
+  </ol>
+  <div class="tip"><strong>Limits.</strong> It must be a closed solid, at most 500,000 triangles. From Bambu Studio 3MF files, modifiers and supports are left out.</div></div>
+  <div lang="fr"><ol>
+    <li>Touchez <strong>Importer</strong>, puis <strong>Fichiers</strong> (STL, OBJ, 3MF, FoxCAD, images) ou <strong>Mes projets</strong> (copier des pièces d'un autre projet).</li>
+    <li>Un maillage arrive centré sur le plateau, sélectionné. Si sa taille est fausse, choisissez <strong>mm / cm / m / pouce</strong> dans le panneau Unité.</li>
+    <li>Esquissez sur ses faces planes, creusez-le, arrondissez ses arêtes, combinez-le — comme toute pièce.</li>
+  </ol>
+  <div class="tip"><strong>Limites.</strong> Ce doit être un volume fermé, 500 000 triangles au plus. Des fichiers 3MF de Bambu Studio, modificateurs et supports sont laissés de côté.</div></div>
+</section>
+
+<!-- 16 -->
+<section id="export">
+  <h2><span class="n">16</span><span lang="en">Exporting &amp; printing</span><span lang="fr">Exporter et imprimer</span></h2>
+  <div lang="en"><ol>
+    <li>To export one part, double tap it; otherwise everything visible is exported.</li>
+    <li><strong>… ▸ Export</strong>, then <strong>3MF</strong> (for Bambu Studio, PrusaSlicer, OrcaSlicer…) or <strong>STL</strong>.</li>
+    <li>Save the file — iCloud Drive is handy — and open it in your slicer to print.</li>
+  </ol>
+  <div class="tip"><strong>Good to know.</strong> Sizes are in millimetres. 3MF keeps one object per part. Hidden parts aren't exported. Export needs the unlock. FoxCAD doesn't slice: the printer in Settings only draws the build plate.</div></div>
+  <div lang="fr"><ol>
+    <li>Pour exporter une seule pièce, touchez-la deux fois ; sinon tout ce qui est visible est exporté.</li>
+    <li><strong>… ▸ Exporter</strong>, puis <strong>3MF</strong> (pour Bambu Studio, PrusaSlicer, OrcaSlicer…) ou <strong>STL</strong>.</li>
+    <li>Enregistrez le fichier — iCloud Drive est pratique — et ouvrez-le dans votre trancheur pour imprimer.</li>
+  </ol>
+  <div class="tip"><strong>Bon à savoir.</strong> Les tailles sont en millimètres. Le 3MF garde un objet par pièce. Les pièces masquées ne sont pas exportées. L'export demande le déblocage. FoxCAD ne tranche pas : l'imprimante des Réglages ne sert qu'à dessiner le plateau.</div></div>
+</section>
+
+<!-- 17 -->
+<section id="history">
+  <h2><span class="n">17</span><span lang="en">History, undo, scene list</span><span lang="fr">Historique, annuler, scène</span></h2>
+  <figure class="clip"><video data-autoplay muted loop playsinline preload="none" poster="clips/history.jpg" src="clips/history.mp4"></video></figure>
+  <div lang="en"><ul>
+    <li><strong>Undo / Redo</strong> (bottom left) step through every change, Assistant runs included.</li>
+    <li><strong>History</strong> (under the view cube) lists every step; tap one to jump back or forward to it. History is saved with the project.</li>
+    <li><strong>Scene</strong> lists parts, sketches and pictures: tap to select, the eye to hide or show, long-press to rename or delete.</li>
+  </ul></div>
+  <div lang="fr"><ul>
+    <li><strong>Annuler / Rétablir</strong> (en bas à gauche) parcourent chaque modification, y compris celles de l'Assistant.</li>
+    <li><strong>Historique</strong> (sous le cube de vue) liste chaque étape ; touchez-en une pour y revenir. L'historique est enregistré avec le projet.</li>
+    <li><strong>Scène</strong> liste pièces, esquisses et images : touchez pour sélectionner, l'œil pour masquer ou afficher, appui long pour renommer ou supprimer.</li>
+  </ul></div>
+  <figure class="clip"><img src="stills/scenelist.jpg" alt="The scene list" loading="lazy"></figure>
+</section>
+
+<!-- 18 -->
+<section id="assistant">
+  <h2><span class="n">18</span><span lang="en">The Assistant <small style="color:var(--muted)">· experimental</small></span><span lang="fr">L'Assistant <small style="color:var(--muted)">· expérimental</small></span></h2>
+  <p class="intro" lang="en">Describe a part in words, or attach a picture, and an AI model builds it with FoxCAD's own tools, in your project.</p>
+  <p class="intro" lang="fr">Décrivez une pièce, ou joignez une image, et un modèle d'IA la construit avec les outils de FoxCAD, dans votre projet.</p>
+  <div class="clips">
+    <figure class="clip portrait"><video data-autoplay muted loop playsinline preload="none" poster="../assets/video/rook.jpg" src="../assets/video/rook.mp4"></video><figcaption><span lang="en">From words</span><span lang="fr">À partir de mots</span></figcaption></figure>
+    <figure class="clip portrait"><video data-autoplay muted loop playsinline preload="none" poster="../assets/video/knight.jpg" src="../assets/video/knight.mp4"></video><figcaption><span lang="en">From a picture</span><span lang="fr">À partir d'une image</span></figcaption></figure>
+  </div>
+  <div lang="en">
+    <h3>Set up (… ▸ Settings ▸ Assistant)</h3>
+    <ol>
+      <li>Choose a service: <strong>Anthropic (Claude)</strong> (recommended), <strong>OpenAI</strong>, or <strong>Your own computer</strong> (Ollama, LM Studio — free, slower).</li>
+      <li>Follow “How to set up”: create an account with the service, add credit, create an API key, paste it and tap <strong>Test</strong>.</li>
+    </ol>
+    <h3>Use it</h3>
+    <ol>
+      <li>Tap <strong>Assistant</strong>: the chat opens on the right. Type what you want (“round the top edges 2 mm”, “a 60 mm chess board”).</li>
+      <li>Optionally <strong>Mark area</strong> and drag over the model to point at something, or attach a picture with the paperclip.</li>
+      <li>Watch it work; <strong>Stop</strong> ends a run. <strong>Keep</strong> makes the whole run one undo step; <strong>Discard</strong> removes it.</li>
+    </ol>
+    <div class="tip"><strong>Costs and privacy.</strong> FoxCAD charges nothing for the Assistant; the service bills your own account (a Claude or ChatGPT subscription doesn't include API use). Your keys stay in the Keychain. Your request and a description of the model go only to the service you chose — nowhere at all with your own computer.</div>
+  </div>
+  <div lang="fr">
+    <h3>Configuration (… ▸ Réglages ▸ Assistant)</h3>
+    <ol>
+      <li>Choisissez un service : <strong>Anthropic (Claude)</strong> (recommandé), <strong>OpenAI</strong>, ou <strong>Votre propre ordinateur</strong> (Ollama, LM Studio — gratuit, plus lent).</li>
+      <li>Suivez « Comment configurer » : créez un compte chez le service, ajoutez du crédit, créez une clé d'API, collez-la et touchez <strong>Tester</strong>.</li>
+    </ol>
+    <h3>Utilisation</h3>
+    <ol>
+      <li>Touchez <strong>Assistant</strong> : la discussion s'ouvre à droite. Écrivez ce que vous voulez (« arrondis les arêtes du haut de 2 mm », « un échiquier de 60 mm »).</li>
+      <li>Au besoin, <strong>Marquer une zone</strong> et glissez sur le modèle pour désigner quelque chose, ou joignez une image avec le trombone.</li>
+      <li>Regardez-le travailler ; <strong>Arrêter</strong> met fin à une exécution. <strong>Garder</strong> en fait une seule étape d'annulation ; <strong>Abandonner</strong> la retire.</li>
+    </ol>
+    <div class="tip"><strong>Coûts et confidentialité.</strong> FoxCAD ne facture rien pour l'Assistant ; le service facture votre propre compte (un abonnement Claude ou ChatGPT n'inclut pas l'API). Vos clés restent dans le trousseau. Votre demande et une description du modèle vont seulement au service choisi — et nulle part avec votre propre ordinateur.</div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section id="settings">
+  <h2><span class="n">19</span><span lang="en">Settings &amp; languages</span><span lang="fr">Réglages et langues</span></h2>
+  <div lang="en"><p>Open <strong>… ▸ Settings</strong>.</p><ul>
+    <li><strong>Printer</strong> — Bambu Lab X1C/X1E, P1S/P1P, A1, A1 mini, H2D or Custom: draws your build plate.</li>
+    <li><strong>Build plate</strong> — show or hide it, and the marker colour.</li>
+    <li><strong>FoxCAD</strong> — unlock, or <strong>Restore purchase</strong>.</li>
+    <li><strong>Assistant</strong> — the service and its key (section 18).</li>
+    <li><strong>Help</strong> — the welcome guide again.</li>
+  </ul>
+  <p>FoxCAD speaks English and French and follows your device's language. To change it for FoxCAD alone: iPadOS Settings ▸ FoxCAD ▸ Language (on the Mac: System Settings ▸ General ▸ Language &amp; Region ▸ Applications).</p></div>
+  <div lang="fr"><p>Ouvrez <strong>… ▸ Réglages</strong>.</p><ul>
+    <li><strong>Imprimante</strong> — Bambu Lab X1C/X1E, P1S/P1P, A1, A1 mini, H2D ou Personnalisée : dessine votre plateau.</li>
+    <li><strong>Plateau</strong> — l'afficher ou non, et la couleur du repère.</li>
+    <li><strong>FoxCAD</strong> — débloquer, ou <strong>Restaurer l'achat</strong>.</li>
+    <li><strong>Assistant</strong> — le service et sa clé (section 18).</li>
+    <li><strong>Aide</strong> — revoir le guide de bienvenue.</li>
+  </ul>
+  <p>FoxCAD parle français et anglais et suit la langue de l'appareil. Pour la changer pour FoxCAD seul : Réglages d'iPadOS ▸ FoxCAD ▸ Langue (sur Mac : Réglages Système ▸ Général ▸ Langue et région ▸ Applications).</p></div>
+</section>
+
+<!-- 20 -->
+<section id="mac">
+  <h2><span class="n">20</span><span lang="en">On the Mac</span><span lang="fr">Sur Mac</span></h2>
+  <p lang="en">FoxCAD runs on Apple silicon Macs (macOS 15 or later) with every feature. One purchase covers iPad and Mac. The hints say “Click” instead of “Tap”.</p>
+  <p lang="fr">FoxCAD fonctionne sur les Mac à puce Apple (macOS 15 ou plus récent) avec toutes ses fonctions. Un seul achat couvre iPad et Mac. Les indications disent « Cliquez » au lieu de « Touchez ».</p>
+  <table lang="en">
+    <tr><th>Action</th><th>Mouse</th><th>Trackpad</th></tr>
+    <tr><td>Select, draw, drag arrows and knobs</td><td>Click, click-drag</td><td>Click, click-drag</td></tr>
+    <tr><td>Orbit</td><td>Drag on empty space</td><td>Two-finger scroll</td></tr>
+    <tr><td>Pan</td><td>Right-drag or middle-drag</td><td>Shift + scroll</td></tr>
+    <tr><td>Zoom</td><td>Scroll wheel</td><td>Pinch</td></tr>
+    <tr><td>Home view</td><td colspan="2">View ▸ Home View <kbd>⌘0</kbd></td></tr>
+  </table>
+  <table lang="fr">
+    <tr><th>Action</th><th>Souris</th><th>Trackpad</th></tr>
+    <tr><td>Sélectionner, dessiner, tirer flèches et boutons</td><td>Clic, clic-glisser</td><td>Clic, clic-glisser</td></tr>
+    <tr><td>Tourner</td><td>Glisser dans le vide</td><td>Défilement à deux doigts</td></tr>
+    <tr><td>Déplacer la vue</td><td>Glisser clic droit ou molette</td><td>Maj + défilement</td></tr>
+    <tr><td>Zoomer</td><td>Molette</td><td>Pincer</td></tr>
+    <tr><td>Vue d'origine</td><td colspan="2">Présentation ▸ Vue d'origine <kbd>⌘0</kbd></td></tr>
+  </table>
+  <p lang="en"><strong>Shortcuts:</strong> New project <kbd>⌘N</kbd>, Import <kbd>⌘I</kbd>, Export 3MF <kbd>⌘E</kbd>, Export STL <kbd>⇧⌘E</kbd>, Undo <kbd>⌘Z</kbd>, Redo <kbd>⇧⌘Z</kbd>, Move <kbd>⇧⌘M</kbd>, Rotate <kbd>⇧⌘R</kbd>, Combine <kbd>⇧⌘B</kbd>, Settings <kbd>⌘,</kbd>. Return applies the open bar, Esc cancels. They work on an iPad with a keyboard too.</p>
+  <p lang="fr"><strong>Raccourcis :</strong> Nouveau projet <kbd>⌘N</kbd>, Importer <kbd>⌘I</kbd>, Exporter en 3MF <kbd>⌘E</kbd>, en STL <kbd>⇧⌘E</kbd>, Annuler <kbd>⌘Z</kbd>, Rétablir <kbd>⇧⌘Z</kbd>, Déplacer <kbd>⇧⌘M</kbd>, Pivoter <kbd>⇧⌘R</kbd>, Combiner <kbd>⇧⌘B</kbd>, Réglages <kbd>⌘,</kbd>. Retour applique la barre ouverte, Échap annule. Ils marchent aussi sur iPad avec un clavier.</p>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2>FAQ</h2>
+  <div lang="en">
+    <details><summary>Why can't I export? Why does “Unlock FoxCAD” appear?</summary><p>The free version models everything but doesn't export, and keeps one saved model. One purchase (€5, no subscription) unlocks both, for good.</p></details>
+    <details><summary>I bought FoxCAD on my iPad. Do I pay again on my Mac or a new iPad?</summary><p>No. Sign in with the same Apple Account, open … ▸ Settings ▸ FoxCAD and tap <strong>Restore purchase</strong>. Family Sharing works too.</p></details>
+    <details><summary>Do I need an Apple Pencil?</summary><p>On iPad, yes: fingers move the view and the Pencil draws. On the Mac, the mouse or trackpad does both.</p></details>
+    <details><summary>Which slicers and printers work?</summary><p>Any slicer that opens 3MF or STL: Bambu Studio, PrusaSlicer, OrcaSlicer, Cura and others, for any printer they support. FoxCAD exports in millimetres; it doesn't slice or send to printers itself.</p></details>
+    <details><summary>Which files can I import?</summary><p>STL, OBJ, 3MF (Bambu Studio projects included), FoxCAD projects, and pictures to trace. Meshes must be closed solids under 500,000 triangles.</p></details>
+    <details><summary>Where are my projects? Are they in the cloud?</summary><p>On your device only — no account, no cloud. Export the parts you want to keep elsewhere, and keep your device backed up.</p></details>
+    <details><summary>Does the Assistant cost money? Do I need it?</summary><p>It's optional. It uses your own Anthropic or OpenAI account (billed by them, separately from Claude or ChatGPT subscriptions), or a free model on your own computer.</p></details>
+    <details><summary>Is my data private?</summary><p>Yes. FoxCAD has no account, no analytics and sends nothing by itself. Only when you use the Assistant does your request go to the service you chose. See the <a href="../privacy/">privacy page</a>.</p></details>
+    <details><summary>Can I undo after closing a project?</summary><p>Yes, the full history is saved with each project. <em>Duplicate without history</em> makes a lighter copy.</p></details>
+  </div>
+  <div lang="fr">
+    <details><summary>Pourquoi je ne peux pas exporter ? Pourquoi « Débloquer FoxCAD » s'affiche ?</summary><p>La version gratuite modélise tout mais n'exporte pas, et garde un modèle enregistré. Un seul achat (5 €, sans abonnement) débloque les deux, pour toujours.</p></details>
+    <details><summary>J'ai acheté FoxCAD sur iPad. Dois-je repayer sur Mac ou un nouvel iPad ?</summary><p>Non. Avec le même compte Apple, ouvrez … ▸ Réglages ▸ FoxCAD et touchez <strong>Restaurer l'achat</strong>. Le partage familial fonctionne aussi.</p></details>
+    <details><summary>Faut-il un Apple Pencil ?</summary><p>Sur iPad, oui : les doigts bougent la vue et le Pencil dessine. Sur Mac, la souris ou le trackpad font les deux.</p></details>
+    <details><summary>Quels trancheurs et imprimantes ?</summary><p>Tout trancheur qui ouvre le 3MF ou le STL : Bambu Studio, PrusaSlicer, OrcaSlicer, Cura et d'autres, pour toutes les imprimantes qu'ils gèrent. FoxCAD exporte en millimètres ; il ne tranche pas et n'envoie rien à l'imprimante lui-même.</p></details>
+    <details><summary>Quels fichiers puis-je importer ?</summary><p>STL, OBJ, 3MF (projets Bambu Studio compris), projets FoxCAD, et images à décalquer. Les maillages doivent être des volumes fermés de moins de 500 000 triangles.</p></details>
+    <details><summary>Où sont mes projets ? Dans le cloud ?</summary><p>Sur votre appareil seulement — pas de compte, pas de cloud. Exportez les pièces à garder ailleurs, et sauvegardez votre appareil.</p></details>
+    <details><summary>L'Assistant est-il payant ? Est-il nécessaire ?</summary><p>Il est facultatif. Il utilise votre propre compte Anthropic ou OpenAI (facturé par eux, à part des abonnements Claude ou ChatGPT), ou un modèle gratuit sur votre ordinateur.</p></details>
+    <details><summary>Mes données sont-elles privées ?</summary><p>Oui. FoxCAD n'a ni compte ni statistiques et n'envoie rien de lui-même. Seule une demande à l'Assistant part vers le service que vous avez choisi. Voir la <a href="../privacy/">page confidentialité</a>.</p></details>
+    <details><summary>Puis-je annuler après avoir fermé un projet ?</summary><p>Oui, tout l'historique est enregistré avec chaque projet. <em>Dupliquer sans l'historique</em> en fait une copie plus légère.</p></details>
+  </div>
+</section>
+
+<!-- Support -->
+<section id="support">
+  <div class="card contact">
+    <h2><span lang="en">Still stuck?</span><span lang="fr">Toujours bloqué ?</span></h2>
+    <p lang="en">Write to us: the button opens your mail app with a short form to fill in. A screenshot helps a lot.</p>
+    <p lang="fr">Écrivez-nous : le bouton ouvre votre messagerie avec un court formulaire à compléter. Une capture d'écran aide beaucoup.</p>
+    <a class="button" href="#" data-contact><span lang="en">Contact support</span><span lang="fr">Contacter l'assistance</span></a>
+  </div>
+</section>
+</article>
+</div>
+
+<footer><div class="wrap">
+  <span>© 2026 Pierre Lebreton</span>
+  <a href="../"><span lang="en">FoxCAD home</span><span lang="fr">Accueil FoxCAD</span></a>
+  <a href="../privacy/"><span lang="en">Privacy</span><span lang="fr">Confidentialité</span></a>
+</div></footer>
+</body>
+</html>
